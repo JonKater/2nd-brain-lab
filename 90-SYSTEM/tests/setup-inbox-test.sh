@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Erzeugt 5 Test-Captures in 00-INBOX auf einem separaten Branch.
-# Aufruf:  bash setup-inbox-test.sh /root/second-brain
+# Aufruf:  bash 90-SYSTEM/tests/setup-inbox-test.sh [repo-pfad]
+# Ohne Argument wird das Repo ermittelt, in dem dieses Skript liegt.
 set -euo pipefail
 
-REPO="${1:-/root/second-brain}"
+REPO="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && git rev-parse --show-toplevel)}"
 cd "$REPO"
 
 if [[ -n "$(git status --porcelain)" ]]; then
@@ -50,4 +51,4 @@ echo "Fixtures angelegt:"
 ls -1 00-INBOX/test-*.md
 echo
 echo "Jetzt Agent starten mit:"
-echo '  Process /root/second-brain/00-INBOX per its SKILL.md'
+echo "  Process $REPO/00-INBOX per its SKILL.md"
